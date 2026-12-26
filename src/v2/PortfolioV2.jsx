@@ -16,8 +16,10 @@ const sections = [
   { id: "work", label: "Work", number: "01" },
   { id: "about", label: "About", number: "02" },
   { id: "experience", label: "Experience", number: "04" },
-  { id: "contact", label: "Contact", number: "07" },
+  { id: "playground", label: "Playground", number: "05" },
+  { id: "contact", label: "Contact", number: "08" },
 ];
+const heroRoles = ["Software Engineer", "AI Engineer", "Full Stack Engineer", "Backend Engineer"];
 
 function useReveal() {
   useEffect(() => {
@@ -154,30 +156,43 @@ function Ticker() {
 
 function Preloader({ onComplete }) {
   const loaderRef = useRef(null);
+  const countRef = useRef(null);
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       onComplete();
       return undefined;
     }
+    const counter = { value: 1 };
+    if (countRef.current) countRef.current.textContent = "1";
     const context = gsap.context(() => {
       gsap.set(".preloader-progress", { scaleX: 0, transformOrigin: "left center" });
       gsap.timeline({ onComplete })
-        .to(".preloader-progress", { scaleX: 1, duration: 0.75, ease: "power2.inOut" })
-        .to(".preloader-mark", { y: -12, autoAlpha: 0, duration: 0.22, ease: "power2.in" }, "-=0.12")
-        .to(loaderRef.current, { yPercent: -100, duration: 0.7, ease: "power3.inOut" }, "+=0.06");
+        .to(".preloader-progress", { scaleX: 1, duration: 3.2, ease: "none" }, 0)
+        .to(counter, {
+          value: 100,
+          duration: 3.2,
+          ease: "none",
+          onUpdate: () => { if (countRef.current) countRef.current.textContent = String(Math.round(counter.value)); },
+        }, 0)
+        .to(loaderRef.current, { yPercent: -100, duration: 0.55, ease: "power3.inOut" }, "+=0.1");
     }, loaderRef);
     return () => context.revert();
   }, [onComplete]);
 
   return (
     <div className="preloader" ref={loaderRef} role="status" aria-label="Loading Daniel Njoku’s portfolio">
-      <div className="preloader-mark"><span>DN</span><i>·</i><small>DESIGNING THE DETAILS</small></div>
-      <div className="preloader-meter"><span className="preloader-progress" /><span>PORTFOLIO ’26</span></div>
+      <div className="preloader-meter"><span className="preloader-progress" /></div>
+      <span className="preloader-count" ref={countRef} aria-hidden="true">1</span>
     </div>
   );
 }
 
 function Hero() {
+  const [roleIndex, setRoleIndex] = useState(0);
+  useEffect(() => {
+    const id = window.setInterval(() => setRoleIndex((index) => (index + 1) % heroRoles.length), 3400);
+    return () => window.clearInterval(id);
+  }, []);
   const mobileStickers = [
     { project: projects[1], label: "AI / VIDEO", icon: <BrainCircuit size={13} /> },
     { project: projects[0], label: "HEALTH / AI", icon: <Database size={13} /> },
@@ -202,8 +217,8 @@ function Hero() {
         <div className="hero-copy">
           <p className="hero-intro" data-reveal>Hi, I’m Daniel<span className="accent-dot">.</span></p>
           <h1 data-reveal>
-            <span className="hero-title-desktop">I build reliable<br /><em>digital systems</em><br />for what’s next.</span>
-            <span className="hero-title-mobile"><span>Hi, I’m Daniel.</span><span>A</span><em>Software Engineer</em></span>
+            <span className="hero-title-desktop">Hi, I’m Daniel.<br />A <em key={`desktop-${roleIndex}`}>{heroRoles[roleIndex]}</em></span>
+            <span className="hero-title-mobile"><span>Hi, I’m Daniel.</span><span>A</span><em key={`mobile-${roleIndex}`}>{heroRoles[roleIndex]}</em></span>
           </h1>
           <div className="hero-summary" data-reveal>
             <p>Backend &amp; AI engineer shaping thoughtful products, dependable APIs, and machine-learning tools that solve real problems.</p>
@@ -219,14 +234,14 @@ function Hero() {
             <a href="mailto:Daniel@Njokud.online" aria-label="Email Daniel Njoku"><Mail size={16} /></a>
           </div>
         </div>
-        <div className="hero-visual" data-reveal>
-          <div className="hero-photo-wrap">
-            <img src="/projects/profilephoto.jpg" alt="Daniel Njoku" fetchPriority="high" />
-            <span className="photo-caption">BUILDING WITH PURPOSE · 2026</span>
-          </div>
-          <div className="hero-note hero-note--top"><span>01 / 04</span><span>Backend systems</span></div>
-          <div className="hero-note hero-note--bottom"><span className="note-mark">DN</span><span>Software engineer<br />Lagos, NG</span><ArrowUpRight size={17} /></div>
-          <span className="hero-stamp" aria-hidden="true">D<span>·</span>N</span>
+        <div className="hero-visual" data-reveal aria-label="Selected software projects">
+          {projects.slice(0, 4).map((project, index) => (
+            <a className={`hero-project hero-project--${index + 1}`} href="#work" key={project.number} aria-label={`Explore ${project.title}`}>
+              <img src={project.image} alt="" fetchPriority={index === 0 ? "high" : undefined} />
+              <span>{project.category.split(" · ")[0]}</span>
+            </a>
+          ))}
+          <span className="hero-code-sticker"><Code2 size={17} /><span>{"{ }"} BUILD</span></span>
         </div>
       </div>
       <div className="hero-bottom"><span>SCROLL TO EXPLORE</span><a href="#work" aria-label="Scroll to selected work"><ArrowDown size={15} /></a><span>PORTFOLIO ’26</span></div>
@@ -279,8 +294,8 @@ function Work() {
   }, []);
   return (
     <section className="work section-wrap section-space" id="work" aria-labelledby="work-title">
-      <SectionHeading index="01" eyebrow="Selected work" title="A few things" emphasis="made to matter." id="work-title">
-        A selection of products and systems across health, AI, data, and logistics.
+      <SectionHeading index="01" eyebrow="Selected work" title="Selected" emphasis="work" id="work-title">
+        Products and systems across health, AI, data, and logistics.
       </SectionHeading>
       <div className="work-stage" ref={stageRef}>
         <div className="project-grid" ref={trackRef}>
@@ -289,13 +304,16 @@ function Work() {
             <div className="project-art">
               <img src={project.image} alt={project.imageAlt} loading="lazy" />
               <div className="project-art__shade" />
+              <span className="project-mobile-count" aria-hidden="true">{project.number}</span>
+              <span className="project-mobile-badge">{index === 0 ? "FEATURED" : project.category.split(" · ")[0]}</span>
               <span className="project-number">{project.number} <i>—</i> {project.period}</span>
               {project.link ? (
                 <a className="project-open" href={project.link} target="_blank" rel="noreferrer" aria-label={`${project.linkLabel}: ${project.title}`}><ArrowUpRight size={19} /></a>
               ) : <span className="project-open project-open--quiet" aria-hidden="true"><ArrowUpRight size={19} /></span>}
             </div>
+            <div className="project-mobile-meta"><span>{project.category}</span><span>{project.period.split("—")[0].trim()}</span></div>
             <div className="project-info">
-              <div className="project-title-row"><div><p className="project-category">{project.category}</p><h3>{project.title}</h3></div>{project.link && <a className="project-inline-link" href={project.link} target="_blank" rel="noreferrer">View project <ArrowUpRight size={15} /></a>}</div>
+              <div className="project-title-row"><div><p className="project-category">{project.category}</p><h3>{project.title}</h3><p className="project-role">{project.role}</p></div>{project.link && <a className="project-inline-link" href={project.link} target="_blank" rel="noreferrer">View project <ArrowUpRight size={15} /></a>}</div>
               <p className="project-description">{project.description}</p>
               <div className="tag-list">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
             </div>
@@ -314,7 +332,7 @@ function About() {
       <SectionHeading index="02" eyebrow="A little about me" title="Good engineering" emphasis="starts with care." id="about-title" />
       <div className="about-grid">
         <div className="about-photo" data-reveal>
-          <img src="/projects/profilephoto.jpg" alt="Daniel Njoku, software engineer" loading="lazy" />
+          <img src="/projects/daniel-portrait-2026.jpg" alt="Daniel Njoku, software engineer" loading="lazy" />
           <span className="photo-caption">A HUMAN BEHIND THE SYSTEMS</span>
         </div>
         <div className="about-copy" data-reveal>
@@ -363,7 +381,7 @@ function Process() {
   }, []);
   return (
     <section className="process section-wrap section-space" ref={sectionRef} aria-labelledby="process-title">
-      <SectionHeading index="03" eyebrow="How I work" title="From complex problem" emphasis="to clear product." id="process-title" />
+      <SectionHeading index="03" eyebrow="How I work" title="From ideas" emphasis="to impact." id="process-title" />
       <svg className="process-curve" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true"><path ref={curveRef} d="M 0 100 C 120 60, 200 140, 300 100 S 480 60, 600 100 S 780 140, 900 100 S 1080 80, 1200 100" /></svg>
       <div className="process-grid">
         {process.map((item) => (
@@ -402,6 +420,42 @@ function Experience() {
   );
 }
 
+function Playground() {
+  const [activeFilter, setActiveFilter] = useState("all");
+  const filters = [
+    { id: "all", label: "All", matches: () => true },
+    { id: "ai", label: "AI & data", matches: (project) => /ai|machine learning/i.test(project.category) },
+    { id: "systems", label: "Apps & systems", matches: (project) => /logistics|media/i.test(project.category) },
+  ];
+  const visibleProjects = projects.filter(filters.find(({ id }) => id === activeFilter).matches);
+
+  return (
+    <section className="playground section-wrap section-space" id="playground" aria-labelledby="playground-title">
+      <SectionHeading index="05" eyebrow="Playground" title="A glimpse into my" emphasis="coding journey." id="playground-title" />
+      <div className="playground-filters" role="group" aria-label="Filter project gallery">
+        {filters.map((filter) => (
+          <button key={filter.id} type="button" aria-pressed={activeFilter === filter.id} onClick={() => setActiveFilter(filter.id)}>
+            {filter.label}<span>{projects.filter(filter.matches).length}</span>
+          </button>
+        ))}
+      </div>
+      <div className="playground-grid" aria-live="polite">
+        {visibleProjects.map((project) => (
+          <article className="playground-card" key={project.number}>
+            <a href={project.link || "#work"} target={project.link ? "_blank" : undefined} rel={project.link ? "noreferrer" : undefined} aria-label={`${project.title}, ${project.category}`}>
+              <div className="playground-art">
+                <img src={project.image} alt={project.imageAlt} loading="lazy" />
+                <span>{project.number}</span>
+              </div>
+              <div className="playground-card-meta"><strong>{project.title}</strong><small>{project.category}</small></div>
+            </a>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function Testimonials() {
   const [active, setActive] = useState(0);
   const current = testimonials[active];
@@ -409,7 +463,7 @@ function Testimonials() {
 
   return (
     <section className="testimonial section-wrap section-space" aria-labelledby="testimonial-title">
-      <SectionHeading index="05" eyebrow="Kind words" title="Good work is" emphasis="a team effort." id="testimonial-title" />
+      <SectionHeading index="06" eyebrow="Kind words" title="Good work is" emphasis="a team effort." id="testimonial-title" />
       <div className="testimonial-card" data-reveal aria-live="polite">
         <span className="quote-mark" aria-hidden="true">“</span>
         <blockquote>{current.quote}</blockquote>
@@ -422,7 +476,7 @@ function Testimonials() {
 function Toolkit() {
   return (
     <section className="toolkit section-wrap section-space" aria-labelledby="toolkit-title">
-      <SectionHeading index="06" eyebrow="Toolkit" title="The right tools" emphasis="for the job." id="toolkit-title">
+      <SectionHeading index="07" eyebrow="Toolkit" title="My" emphasis="toolkit." id="toolkit-title">
         A practical mix of backend, product, and machine-learning tools I use to take ideas into production.
       </SectionHeading>
       <div className="toolkit-grid">
@@ -473,7 +527,7 @@ function Contact() {
 
   return (
     <section className="contact section-wrap section-space" id="contact" aria-labelledby="contact-title">
-      <SectionHeading index="07" eyebrow="Get in touch" title="Have a good one" emphasis="in mind?" id="contact-title">
+      <SectionHeading index="08" eyebrow="Get in touch" title="Let’s build" emphasis="something useful." id="contact-title">
         I’m open to meaningful roles and collaborations. Tell me a little about what you’re working on.
       </SectionHeading>
       <div className="contact-grid">
@@ -501,11 +555,43 @@ function Contact() {
 function Footer() {
   return (
     <footer className="site-footer section-wrap">
-      <a className="wordmark" href="#top">DN<span>.</span></a>
+      <a className="wordmark" href="#top" aria-label="Daniel Njoku, back to top"><span className="wordmark-mark">DN</span><span className="wordmark-name">Daniel®</span></a>
       <p>© {new Date().getFullYear()} Daniel Njoku. Made with care in Lagos.</p>
       <div><a href="https://github.com/danielemmzy" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={13} /></a><a href="https://www.linkedin.com/in/daniel-njoku-065687253" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={13} /></a><a href="#top">Back to top <ArrowUpRight size={13} /></a></div>
     </footer>
   );
+}
+
+function ScrollBlur() {
+  const blurRef = useRef(null);
+
+  useEffect(() => {
+    const layer = blurRef.current;
+    if (!layer || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    let lastY = window.scrollY;
+    let frame = 0;
+    let clearTimer = 0;
+    const updateDirection = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        const currentY = window.scrollY;
+        const isMoving = Math.abs(currentY - lastY) > 1 && currentY > 4;
+        layer.classList.toggle("is-active", isMoving);
+        window.clearTimeout(clearTimer);
+        if (isMoving) clearTimer = window.setTimeout(() => layer.classList.remove("is-active"), 180);
+        lastY = currentY;
+        frame = 0;
+      });
+    };
+    window.addEventListener("scroll", updateDirection, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", updateDirection);
+      if (frame) window.cancelAnimationFrame(frame);
+      window.clearTimeout(clearTimer);
+    };
+  }, []);
+
+  return <div className="scroll-blur" ref={blurRef} aria-hidden="true" />;
 }
 
 export function PortfolioV2() {
@@ -514,30 +600,11 @@ export function PortfolioV2() {
   useReveal();
   useEffect(() => {
     if (isPreloading || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
-    const sectionsToSoften = gsap.utils.toArray(".portfolio-v2 main > section");
-    const context = gsap.context(() => {
-      sectionsToSoften.forEach((section) => {
-        gsap.fromTo(section,
-          { filter: "blur(0px)", opacity: 1 },
-          {
-            filter: "blur(8px)", opacity: 0.2, ease: "none",
-            scrollTrigger: {
-              trigger: section,
-              start: "bottom 24%",
-              end: "top top",
-              scrub: true,
-              invalidateOnRefresh: true,
-            },
-          },
-        );
-      });
-    });
     const refresh = () => ScrollTrigger.refresh();
     document.fonts?.ready.then(refresh);
     window.addEventListener("load", refresh, { once: true });
     return () => {
       window.removeEventListener("load", refresh);
-      context.revert();
     };
   }, [isPreloading]);
   useEffect(() => {
@@ -552,6 +619,7 @@ export function PortfolioV2() {
     <div className="portfolio-v2">
       <a className="skip-link" href="#main-content">Skip to content</a>
       {isPreloading && <Preloader onComplete={finishPreload} />}
+      <ScrollBlur />
       <Header />
       <main id="main-content">
         <Hero />
@@ -560,6 +628,7 @@ export function PortfolioV2() {
         <About />
         <Process />
         <Experience />
+        <Playground />
         <Testimonials />
         <Toolkit />
         <Contact />

@@ -17,6 +17,7 @@ export const projects = [
   {
     number: "01",
     title: "Health 101",
+    role: "Backend & AI engineering",
     category: "Health tech · AI",
     period: "2025 — 2026",
     description: "A health mobile app with a secure backend and real-time features, including heart-failure prediction models built with PyTorch and REST APIs powered by FastAPI.",
@@ -29,6 +30,7 @@ export const projects = [
   {
     number: "02",
     title: "Vivid Gen",
+    role: "AI product engineering",
     category: "Generative AI · SaaS",
     period: "2025 — 2026",
     description: "An AI video and text-to-speech platform built around custom PyTorch models, avatar and dubbing APIs, GPU inference, and a credit-based billing system.",
@@ -40,6 +42,7 @@ export const projects = [
   {
     number: "03",
     title: "Radse Stock Price Predictor",
+    role: "Machine learning · Data",
     category: "Machine learning · Data",
     period: "2024 — 2025",
     description: "A supervised learning model that forecasts next-day stock prices from historical market data, with a data-cleaning and feature-engineering pipeline.",
@@ -51,6 +54,7 @@ export const projects = [
   {
     number: "04",
     title: "Prime Routex",
+    role: "Full-stack engineering",
     category: "Logistics · Real time",
     period: "2024",
     description: "A logistics and shipment-tracking system with real-time delivery updates and scalable backend workflows.",
@@ -62,10 +66,11 @@ export const projects = [
   {
     number: "05",
     title: "StreamSphere",
+    role: "Cloud media systems",
     category: "Media · Cloud",
     period: "2024",
     description: "A media streaming platform with secure uploads, FFmpeg transcoding through SQS, AWS Cognito authentication, and a FastAPI backend.",
-    image: "/projects/herobg2.jpg",
+    image: "/herobg2.jpg",
     imageAlt: "Abstract image representing the StreamSphere media platform",
     tags: ["Flutter", "FastAPI", "FFmpeg", "AWS", "PostgreSQL"],
     link: null,
