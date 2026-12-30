@@ -524,6 +524,7 @@ function Contact() {
 
   return (
     <section className="contact section-wrap section-space" id="contact" aria-labelledby="contact-title">
+      <div className="contact-inner">
       <SectionHeading index="08" eyebrow="Get in touch" title="Let’s build" emphasis="something useful." id="contact-title">
         I’m open to meaningful roles and collaborations. Tell me a little about what you’re working on.
       </SectionHeading>
@@ -544,6 +545,7 @@ function Contact() {
           <button className="submit-button" type="submit" disabled={isLoading}>{isLoading ? "Sending…" : <>Send a message <Send size={16} /></>}</button>
           {status.type && <p className={`form-status form-status--${status.type}`} role="status">{status.type === "success" ? <CheckCircle2 size={17} /> : <X size={17} />}{status.message}</p>}
         </form>
+      </div>
       </div>
     </section>
   );
