@@ -532,3 +532,44 @@ img { display: block; max-width: 100%; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   [data-reveal] { opacity: 1; transform: none; }
 }
+
+/* Capsule Rail */
+.skill-rail { overflow: hidden; padding-block: 1.25rem; color: var(--ink); }
+.skill-rail-track, .skill-rail-group { display: flex; width: max-content; align-items: center; }
+.skill-rail-track { animation: rail-scroll 65s linear infinite; }
+.skill-rail-group { gap: .7rem; padding-right: .7rem; }
+.skill-capsule { display: inline-flex; align-items: center; gap: .6rem; flex: none; padding: .4rem 1rem .4rem .4rem; border: 1px solid var(--line); border-radius: 999px; background: var(--paper-2); font-family: "Inter Tight", sans-serif; font-size: .95rem; font-weight: 550; white-space: nowrap; }
+.skill-badge { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--paper); color: #f36636; font: 600 .68rem "JetBrains Mono", monospace; }
+.skill-rail:hover .skill-rail-track, .skill-rail:focus-within .skill-rail-track { animation-play-state: paused; }
+@keyframes rail-scroll { to { transform: translateX(-50%); } }
+.role-phrase { display: inline-block; animation: role-enter .55s var(--ease) both; }
+.role-phrase em { animation: none; }
+@keyframes role-enter { from { opacity: .2; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.process-curve path { stroke-dasharray: 1; stroke-dashoffset: 0; vector-effect: none; transition: none; }
+@media (min-width: 761px) {
+  .hero-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: clamp(1.5rem, 3vw, 3rem); }
+  .hero h1 { font-size: clamp(3.2rem, 6.3vw, 6.5rem); }
+  .hero-visual { position: relative; inset: auto; height: clamp(330px, 34vw, 490px); width: 100%; pointer-events: none; }
+  .hero-project--1 { top: 2%; left: 0; width: 69%; }
+  .hero-project--2 { top: 44%; right: 0; width: 51%; }
+  .hero-project--3 { bottom: 0; left: 2%; width: 35%; aspect-ratio: 1.18; }
+  .hero-visual .hero-code-sticker { display: none; }
+  .work-stage { height: calc(100svh - 76px); min-height: 0; }
+}
+@media (max-width: 720px) {
+  .skill-rail { padding-block: .8rem; }
+  .skill-capsule { padding: .3rem .8rem .3rem .3rem; font-size: .8rem; gap: .4rem; }
+  .skill-badge { width: 24px; height: 24px; font-size: .55rem; }
+  .hero-title-mobile .role-phrase { display: block; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skill-rail { overflow-x: auto; }
+  .skill-rail-track { animation: none; }
+  .skill-rail-group + .skill-rail-group { display: none; }
+  .role-phrase { animation: none; }
+}
+.role-phrase em { margin-left: .12em; }
+@media (max-width: 720px) {
+  .role-phrase em { margin-left: 0; }
+  .process-curve { display: block; height: 65px; margin: 0 0 .5rem; }
+}

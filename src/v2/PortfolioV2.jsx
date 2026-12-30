@@ -142,14 +142,16 @@ function Header() {
 }
 
 function Ticker() {
-  const repeated = [...skills, ...skills];
+  const badges = { Python: "Py", JavaScript: "JS", TypeScript: "TS", PostgreSQL: "Pg", MongoDB: "M", React: "⚛", "Node.js": "N", Docker: "D", AWS: "AWS", Git: "Git" };
   return (
-    <div className="ticker-cross" aria-label={`Technologies: ${skills.join(", ")}`}>
-      {[0, 1].map((row) => <div className={`ticker ticker--${row ? "lime" : "ink"}`} key={row}>
-        <div className="ticker-track" aria-hidden="true">
-          {repeated.map((skill, index) => <span key={`${row}-${skill}-${index}`}>{skill}<i>✳</i></span>)}
-        </div>
-      </div>)}
+    <div className="skill-rail" aria-label={`Technologies: ${skills.join(", ")}`} tabIndex={0}>
+      <div className="skill-rail-track" aria-hidden="true">
+        {[0, 1].map((copy) => <div className="skill-rail-group" key={copy}>
+          {skills.map((skill) => <span className="skill-capsule" key={skill}>
+            <span className="skill-badge">{badges[skill] || <Code2 size={15} />}</span>{skill}
+          </span>)}
+        </div>)}
+      </div>
     </div>
   );
 }
@@ -217,8 +219,8 @@ function Hero() {
         <div className="hero-copy">
           <p className="hero-intro" data-reveal>Hi, I’m Daniel<span className="accent-dot">.</span></p>
           <h1 data-reveal>
-            <span className="hero-title-desktop">Hi, I’m Daniel.<br />A <em key={`desktop-${roleIndex}`}>{heroRoles[roleIndex]}</em></span>
-            <span className="hero-title-mobile"><span>Hi, I’m Daniel.</span><span>A</span><em key={`mobile-${roleIndex}`}>{heroRoles[roleIndex]}</em></span>
+            <span className="hero-title-desktop">Hi, I’m Daniel.<br /><span className="role-phrase" key={roleIndex}>{roleIndex === 1 ? "An" : "A"} <em>{heroRoles[roleIndex]}</em></span></span>
+            <span className="hero-title-mobile"><span>Hi, I’m Daniel.</span><span className="role-phrase" key={roleIndex}>{roleIndex === 1 ? "An" : "A"}</span><em key={`mobile-${roleIndex}`}>{heroRoles[roleIndex]}</em></span>
           </h1>
           <div className="hero-summary" data-reveal>
             <p>Backend &amp; AI engineer shaping thoughtful products, dependable APIs, and machine-learning tools that solve real problems.</p>
@@ -235,7 +237,7 @@ function Hero() {
           </div>
         </div>
         <div className="hero-visual" data-reveal aria-label="Selected software projects">
-          {projects.slice(0, 4).map((project, index) => (
+          {projects.map((project, index) => (
             <a className={`hero-project hero-project--${index + 1}`} href="#work" key={project.number} aria-label={`Explore ${project.title}`}>
               <img src={project.image} alt="" fetchPriority={index === 0 ? "high" : undefined} />
               <span>{project.category.split(" · ")[0]}</span>
@@ -281,9 +283,9 @@ function Work() {
           // The parent section receives a scroll-linked filter. Reparenting
           // the pin while active keeps that filter from breaking fixed pinning.
           pinReparent: true,
-          start: "top 16%",
+          start: () => `top ${Math.max(76, (window.innerHeight + 76 - stage.offsetHeight) / 2)}px`,
           end: () => `+=${travel()}`,
-          scrub: 0.65,
+          scrub: true,
           invalidateOnRefresh: true,
           anticipatePin: 1,
         },
@@ -300,7 +302,7 @@ function Work() {
       <div className="work-stage" ref={stageRef}>
         <div className="project-grid" ref={trackRef}>
         {projects.map((project, index) => (
-          <article className={`project-card ${index === 0 ? "project-card--featured" : ""}`} key={project.number} data-reveal>
+          <article className={`project-card ${index === 0 ? "project-card--featured" : ""}`} key={project.number}>
             <div className="project-art">
               <img src={project.image} alt={project.imageAlt} loading="lazy" />
               <div className="project-art__shade" />
@@ -364,17 +366,12 @@ function Process() {
     const section = sectionRef.current;
     const curve = curveRef.current;
     if (!section || !curve) return undefined;
-    const shape = { value: 0 };
     const media = gsap.matchMedia();
     media.add("(prefers-reduced-motion: no-preference)", () => {
-      gsap.to(shape, {
-        value: 1,
-        ease: "none",
-        onUpdate: () => {
-          const lift = 24 + Math.sin(shape.value * Math.PI * 2) * 52;
-          curve.setAttribute("d", `M 0 100 C 120 ${100 - lift}, 200 ${100 + lift / 2}, 300 100 S 480 ${100 - lift}, 600 100 S 780 ${100 + lift}, 900 100 S 1080 ${100 - lift / 2}, 1200 100`);
-        },
-        scrollTrigger: { trigger: section, start: "top 78%", end: "bottom 30%", scrub: 0.7 },
+      const steps = section.querySelector(".process-grid");
+      gsap.fromTo(curve, { strokeDashoffset: 0.95 }, {
+        strokeDashoffset: 0, ease: "none",
+        scrollTrigger: { trigger: steps, start: "top 80%", end: "top 25%", scrub: true, invalidateOnRefresh: true },
       });
     });
     return () => media.revert();
@@ -382,7 +379,7 @@ function Process() {
   return (
     <section className="process section-wrap section-space" ref={sectionRef} aria-labelledby="process-title">
       <SectionHeading index="03" eyebrow="How I work" title="From ideas" emphasis="to impact." id="process-title" />
-      <svg className="process-curve" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true"><path ref={curveRef} d="M 0 100 C 120 60, 200 140, 300 100 S 480 60, 600 100 S 780 140, 900 100 S 1080 80, 1200 100" /></svg>
+      <svg className="process-curve" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true"><path ref={curveRef} pathLength="1" d="M 0 100 C 120 60, 200 140, 300 100 S 480 60, 600 100 S 780 140, 900 100 S 1080 80, 1200 100" /></svg>
       <div className="process-grid">
         {process.map((item) => (
           <article className="process-item" key={item.number} data-reveal>
@@ -406,13 +403,13 @@ function Experience() {
       </SectionHeading>
       <div className="experience-list">
         {experience.map((item, index) => (
-          <article className={`experience-row ${openIndex === index ? "is-open" : ""}`} key={`${item.company}-${item.period}`} data-reveal>
+          <article className={`experience-row ${openIndex === index ? "is-open" : ""}`} key={`${item.company}-${item.period}`}>
             <span className="experience-count">0{index + 1}</span>
-            <button className="experience-trigger" type="button" aria-expanded={openIndex === index} onClick={() => setOpenIndex(openIndex === index ? -1 : index)}>
+            <button className="experience-trigger" type="button" aria-expanded={openIndex === index} aria-controls={`experience-detail-${index}`} onClick={() => setOpenIndex((current) => current === index ? -1 : index)}>
               <div className="experience-main"><p className="experience-period">{item.period} <span>·</span> {item.location}</p><h3>{item.role}</h3><p className="experience-company">{item.company}</p></div>
               <span className="experience-toggle" aria-hidden="true">{openIndex === index ? "−" : "+"}</span>
             </button>
-            <div className="experience-detail" hidden={openIndex !== index}><p>{item.description}</p><div className="tag-list">{item.technologies.map((tech) => <span key={tech}>{tech}</span>)}</div></div>
+            <div className="experience-detail" id={`experience-detail-${index}`} hidden={openIndex !== index}><p>{item.description}</p><div className="tag-list">{item.technologies.map((tech) => <span key={tech}>{tech}</span>)}</div></div>
           </article>
         ))}
       </div>
