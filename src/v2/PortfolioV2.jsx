@@ -194,9 +194,9 @@ function Hero() {
     return () => window.clearInterval(id);
   }, []);
   const mobileStickers = [
+    { project: projects[0], label: "FINANCE / AP", icon: <Database size={13} /> },
     { project: projects[1], label: "AI / VIDEO", icon: <BrainCircuit size={13} /> },
-    { project: projects[0], label: "HEALTH / AI", icon: <Database size={13} /> },
-    { project: projects[2], label: "PYTHON / ML", icon: <Code2 size={13} /> },
+    { project: projects[2], label: "AI / AUDIO", icon: <Code2 size={13} /> },
   ];
   return (
     <section className="hero section-wrap" id="top">
@@ -425,7 +425,7 @@ function Playground() {
   const filters = [
     { id: "all", label: "All", matches: () => true },
     { id: "ai", label: "AI & data", matches: (project) => /ai|machine learning/i.test(project.category) },
-    { id: "systems", label: "Apps & systems", matches: (project) => /logistics|media/i.test(project.category) },
+    { id: "systems", label: "Apps & systems", matches: (project) => /fintech/i.test(project.category) },
   ];
   const visibleProjects = projects.filter(filters.find(({ id }) => id === activeFilter).matches);
 
@@ -562,38 +562,6 @@ function Footer() {
   );
 }
 
-function ScrollBlur() {
-  const blurRef = useRef(null);
-
-  useEffect(() => {
-    const layer = blurRef.current;
-    if (!layer || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
-    let lastY = window.scrollY;
-    let frame = 0;
-    let clearTimer = 0;
-    const updateDirection = () => {
-      if (frame) return;
-      frame = window.requestAnimationFrame(() => {
-        const currentY = window.scrollY;
-        const isMoving = Math.abs(currentY - lastY) > 1 && currentY > 4;
-        layer.classList.toggle("is-active", isMoving);
-        window.clearTimeout(clearTimer);
-        if (isMoving) clearTimer = window.setTimeout(() => layer.classList.remove("is-active"), 180);
-        lastY = currentY;
-        frame = 0;
-      });
-    };
-    window.addEventListener("scroll", updateDirection, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", updateDirection);
-      if (frame) window.cancelAnimationFrame(frame);
-      window.clearTimeout(clearTimer);
-    };
-  }, []);
-
-  return <div className="scroll-blur" ref={blurRef} aria-hidden="true" />;
-}
-
 export function PortfolioV2() {
   const [isPreloading, setIsPreloading] = useState(true);
   const finishPreload = useCallback(() => setIsPreloading(false), []);
@@ -619,7 +587,6 @@ export function PortfolioV2() {
     <div className="portfolio-v2">
       <a className="skip-link" href="#main-content">Skip to content</a>
       {isPreloading && <Preloader onComplete={finishPreload} />}
-      <ScrollBlur />
       <Header />
       <main id="main-content">
         <Hero />
