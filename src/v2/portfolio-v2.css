@@ -322,7 +322,7 @@ img { display: block; max-width: 100%; }
 .toolkit-education > span { flex: 0 0 auto; color: var(--accent); font-family: "Instrument Serif", Georgia, serif; font-size: 1.6rem; font-style: italic; }
 .toolkit-education p { max-width: 460px; margin: 0; color: var(--muted); font-size: .82rem; line-height: 1.6; }
 
-.contact { margin-inline: calc(var(--pad) * -1); padding: clamp(3.2rem, 8vw, 7.5rem) var(--pad) clamp(6.5rem, 12vw, 11rem); border-radius: clamp(1.4rem, 3vw, 2.4rem) clamp(1.4rem, 3vw, 2.4rem) 0 0; color: var(--panel-text); background: var(--panel); }
+.contact { width: 100%; margin-inline: auto; padding: clamp(3.2rem, 8vw, 7.5rem) max(var(--pad), calc((100% - var(--content)) / 2 + var(--pad))) clamp(6.5rem, 12vw, 11rem); border-radius: clamp(1.4rem, 3vw, 2.4rem) clamp(1.4rem, 3vw, 2.4rem) 0 0; color: var(--panel-text); background: var(--panel); }
 .contact .section-index, .contact .section-deck, .contact .contact-lead, .contact .contact-list small, .contact .contact-list strong, .contact .contact-arrow, .contact .contact-availability, .contact .contact-form label, .contact .contact-form input, .contact .contact-form textarea { color: color-mix(in srgb, var(--panel-text) 76%, transparent); }
 .contact .section-heading h2 { color: var(--panel-text); }
 .contact .contact-list > a, .contact .contact-form input, .contact .contact-form textarea { border-color: color-mix(in srgb, var(--panel-text) 18%, transparent); }
