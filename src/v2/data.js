@@ -40,6 +40,18 @@ export const projects = [
   },
   {
     number: "03",
+    title: "ClinRef",
+    role: "Backend & AI engineering",
+    category: "Health tech · Retrieval-augmented generation",
+    period: "2026",
+    description: "A medical reference workspace with a FastAPI and PostgreSQL backend, pgvector retrieval, embeddings, reranking, citation verification and safety checks. Docker and evaluation tooling support the backend. The planned architecture includes Next.js, Terraform, Clerk, Redis, ARQ, Stripe and observability.",
+    image: "/projects/clinref-dashboard.svg",
+    imageAlt: "ClinRef medical reference workspace dashboard on desktop and mobile",
+    tags: ["FastAPI", "PostgreSQL", "pgvector", "RAG", "Reranking", "Docker", "Terraform (planned)"],
+    link: null,
+  },
+  {
+    number: "04",
     title: "AI Clipper Podcast",
     role: "AI product engineering",
     category: "AI · Media tools",

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1050" viewBox="0 0 1600 1050">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#e9f3ef"/><stop offset=".55" stop-color="#dce9e4"/><stop offset="1" stop-color="#b7d1cb"/></linearGradient>
+ <linearGradient id="nav" x2="1" y2="1"><stop stop-color="#103e42"/><stop offset="1" stop-color="#0d5558"/></linearGradient>
+ <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#d5ebe5" stop-opacity=".4"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="22"/></filter>
+ <clipPath id="desk"><rect x="65" y="154" width="1320" height="748" rx="20"/></clipPath>
+ <clipPath id="phone"><rect x="1270" y="414" width="269" height="553" rx="33"/></clipPath>
+ <style>text{font-family:Arial,Helvetica,sans-serif;fill:#203433} .muted{fill:#607571} .small{font-size:14px} .serif{font-family:Georgia,serif} .white{fill:#fff} .teal{fill:#0f5c5e} .line{stroke:#d5e0da;stroke-width:1}</style>
+</defs>
+<rect width="1600" height="1050" fill="url(#bg)"/>
+<circle cx="1450" cy="145" r="225" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="1"/>
+<circle cx="1450" cy="145" r="260" fill="none" stroke="#fff" stroke-opacity=".28"/>
+<text x="66" y="65" font-size="15" font-weight="bold" letter-spacing="4" class="teal">CLINREF / PRODUCT DESIGN</text>
+<text x="65" y="110" class="serif" font-size="38">Medical reference workspace</text>
+<text x="1373" y="82" font-size="14" class="muted" letter-spacing="2">DESKTOP + MOBILE</text>
+<rect x="72" y="173" width="1320" height="748" rx="24" fill="#183f3b" opacity=".28" filter="url(#shadow)"/>
+<g clip-path="url(#desk)">
+<rect x="65" y="154" width="1320" height="748" fill="#fbf9f6"/>
+<rect x="65" y="154" width="1320" height="42" fill="#f0f1eb"/>
+<g fill="#b3c2ba"><circle cx="87" cy="175" r="5"/><circle cx="103" cy="175" r="5"/><circle cx="119" cy="175" r="5"/></g>
+<rect x="544" y="163" width="360" height="24" rx="12" fill="#e2e8e0"/><text x="724" y="180" text-anchor="middle" font-size="12" class="muted">ClinRef workspace</text>
+<rect x="65" y="196" width="222" height="706" fill="url(#nav)"/>
+<g stroke="#a4e0d5" fill="none" stroke-width="2.3" stroke-linejoin="round"><path d="M86 230 l13 -7 13 7 v17 l-13 7 -13 -7z M86 230 l13 7 13 -7 M99 237 v17"/></g>
+<text x="123" y="246" class="white" font-size="25" font-weight="bold">ClinRef</text>
+<text x="87" y="299" fill="#a6c9c2" style="fill:#a6c9c2" font-size="11" letter-spacing="2">WORKSPACE</text>
+<rect x="78" y="316" width="196" height="44" rx="9" fill="#397377"/>
+<g stroke="#d9f1e9" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M92 329 h19 v13 h-10 l-5 4 v-4 h-4z"/><path d="M92 381 q8 -3 10 2 q4 -5 10 -2 v15 q-6 -2 -10 2 q-4 -4 -10 -2z M102 383 v15"/><path d="M93 451 v-10 M101 451 v-17 M109 451 v-7"/><circle cx="102" cy="492" r="8"/><circle cx="102" cy="492" r="3"/></g>
+<g class="white" font-size="17"><text x="127" y="344" class="white" font-weight="bold">Chats</text><text x="127" y="395" class="white">Library</text><text x="127" y="450" class="white">Usage</text><text x="127" y="498" class="white">Settings</text></g>
+<path d="M86 816 H265" stroke="#467b7a"/><circle cx="105" cy="850" r="17" fill="#80b4a8"/><text x="105" y="855" text-anchor="middle" font-size="14" font-weight="bold">CN</text><text x="133" y="847" class="white" font-size="15">Study workspace</text><text x="133" y="866" style="fill:#b5d4cd" font-size="12">Local preview</text>
+<rect x="287" y="196" width="1098" height="52" fill="#fff"/><path d="M287 248 H1385" class="line"/><text x="316" y="229" font-size="15" font-weight="bold">Chats</text><rect x="1169" y="208" width="166" height="27" rx="13" fill="#e1eee7"/><text x="1252" y="226" text-anchor="middle" class="teal" font-size="12">Study preview</text>
+<text x="335" y="301" class="teal" font-size="12" letter-spacing="2" font-weight="bold">REFERENCE CHAT</text>
+<text x="333" y="345" class="serif" font-size="35">Ask your medical references</text>
+<text x="335" y="375" class="muted" font-size="16">Explore study material with answers grounded in your sources.</text>
+<rect x="335" y="400" width="625" height="54" rx="12" fill="#e6efea"/><text x="355" y="433" font-size="17">Compare beta-1 selective and non-selective blockers.</text>
+<circle cx="351" cy="491" r="15" fill="#0f5c5e"/><path d="M344 492 l7 -8 7 8 -7 7z" fill="#c5e7db"/><text x="378" y="497" font-size="16" font-weight="bold">ClinRef</text>
+<text x="335" y="539" class="serif" font-size="24">Selective beta blockers</text>
+<g font-size="17"><text x="335" y="570">Beta-1 selective agents preferentially act on cardiac</text><text x="335" y="594">beta-1 receptors. Selectivity can decrease at higher doses.</text></g>
+<rect x="813" y="579" width="30" height="22" rx="6" fill="#d8ebe2"/><text x="828" y="595" text-anchor="middle" class="teal" font-size="13">[1]</text>
+<text x="335" y="635" class="serif" font-size="24">Non-selective agents</text>
+<text x="335" y="665" font-size="17">These act on both beta-1 and beta-2 receptors.</text><rect x="713" y="648" width="30" height="22" rx="6" fill="#d8ebe2"/><text x="728" y="664" text-anchor="middle" class="teal" font-size="13">[2]</text>
+<rect x="326" y="740" width="640" height="85" rx="14" fill="#fff" stroke="#b7cbc1"/><text x="346" y="773" class="muted" font-size="16">Ask a question about your references...</text><rect x="891" y="756" width="56" height="49" rx="10" fill="#0f5c5e"/><path d="M907 781 l24 -12 -8 25 -5 -10z M918 784 l13 -15" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+<text x="335" y="855" class="muted" font-size="12">Educational information only. Not medical advice.</text>
+<rect x="992" y="248" width="393" height="654" fill="#f0f3ed"/><path d="M992 248 V902" class="line"/>
+<text x="1017" y="287" class="teal" font-size="12" letter-spacing="2" font-weight="bold">SOURCE VIEWER</text><text x="1017" y="324" class="serif" font-size="27">Cited source</text>
+<rect x="1016" y="346" width="341" height="347" rx="12" fill="#fff" stroke="#d8e2d8"/>
+<rect x="1034" y="364" width="33" height="25" rx="6" fill="#d8ebe2"/><text x="1050" y="382" text-anchor="middle" class="teal" font-size="14">[1]</text><text x="1080" y="382" class="muted" font-size="14">Page 42 · Sample</text>
+<g font-size="15" class="serif"><text x="1035" y="425">Adrenergic receptor antagonists</text></g>
+<g stroke="#d1dcd4" stroke-width="5" stroke-linecap="round"><path d="M1036 447 h296 M1036 460 h275"/></g>
+<rect x="1029" y="476" width="311" height="72" rx="4" fill="#d7ebe0"/>
+<g font-size="14"><text x="1038" y="496">Beta-1 selective agents preferentially</text><text x="1038" y="516">act on cardiac beta-1 receptors.</text><text x="1038" y="536">Selectivity may decrease at higher doses.</text></g>
+<g stroke="#d1dcd4" stroke-width="5" stroke-linecap="round"><path d="M1036 568 h295 M1036 581 h281 M1036 594 h299 M1036 607 h246 M1036 620 h290"/></g>
+<text x="1018" y="724" class="muted" font-size="13">Sample passage · visual preview</text>
+</g>
+<rect x="65" y="154" width="1320" height="748" rx="20" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2"/>
+<rect x="1268" y="429" width="277" height="550" rx="34" fill="#153b38" opacity=".42" filter="url(#shadow)"/>
+<rect x="1263" y="407" width="283" height="567" rx="39" fill="#173e40"/><rect x="1270" y="414" width="269" height="553" rx="33" fill="#fbf9f6"/>
+<g clip-path="url(#phone)">
+<rect x="1270" y="414" width="269" height="43" fill="#e5ede5"/><text x="1291" y="440" font-size="12" font-weight="bold">9:41</text><rect x="1367" y="422" width="75" height="16" rx="8" fill="#173e40"/>
+<text x="1290" y="482" font-size="19" font-weight="bold" class="teal">ClinRef</text><path d="M1499 469 h19 m-19 6 h19 m-19 6 h19" stroke="#0f5c5e" stroke-width="2"/>
+<path d="M1270 495 H1539" class="line"/>
+<text x="1289" y="525" class="teal" font-size="10" letter-spacing="1.5">REFERENCE CHAT</text>
+<text x="1289" y="552" class="serif" font-size="23">Ask your medical</text><text x="1289" y="578" class="serif" font-size="23">references</text>
+<rect x="1288" y="593" width="232" height="52" rx="9" fill="#e6efea"/><text x="1299" y="614" font-size="12">Compare beta-1 selective and</text><text x="1299" y="631" font-size="12">non-selective blockers.</text>
+<text x="1289" y="674" class="teal" font-size="14" font-weight="bold">ClinRef</text><text x="1289" y="702" class="serif" font-size="19">Selective beta blockers</text>
+<g font-size="13"><text x="1289" y="725">Beta-1 selective agents</text><text x="1289" y="743">preferentially act on cardiac</text><text x="1289" y="761">beta-1 receptors.</text></g>
+<rect x="1289" y="773" width="28" height="21" rx="5" fill="#d8ebe2"/><text x="1303" y="788" class="teal" font-size="12" text-anchor="middle">[1]</text><text x="1326" y="788" class="muted" font-size="12">View source</text>
+<rect x="1285" y="815" width="240" height="48" rx="10" fill="#fff" stroke="#b7cbc1"/><text x="1295" y="844" class="muted" font-size="12">Ask a question...</text><circle cx="1502" cy="839" r="15" fill="#0f5c5e"/><path d="M1496 839 h12 l-5 -5 m5 5 l-5 5" fill="none" stroke="#fff" stroke-width="1.5"/>
+<rect x="1270" y="881" width="269" height="86" fill="#e8f0e9"/><g font-size="11" text-anchor="middle" class="teal"><text x="1308" y="922" class="teal">Chats</text><text x="1371" y="922" class="teal">Library</text><text x="1436" y="922" class="teal">Usage</text><text x="1501" y="922" class="teal">Settings</text></g><rect x="1354" y="943" width="101" height="4" rx="2" fill="#214746"/>
+</g>
+<rect x="66" y="947" width="319" height="42" rx="21" fill="url(#glass)" stroke="#fff" stroke-opacity=".8"/><text x="88" y="974" font-size="14" font-weight="bold" class="teal" letter-spacing="1">CLINREF  ·  DESIGN CONCEPT</text>
+</svg>
