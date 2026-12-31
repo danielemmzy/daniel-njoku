@@ -70,7 +70,7 @@ export const projects = [
     category: "AI · Media tools",
     period: "2024 — 2025",
     description: "A studio for turning long recordings into vertical, captioned clips. Upload a source, review ranked moments and approve cuts before rendering.",
-    image: "/projects/ai-clipper-podcast.png",
+    image: "/projects/clipper-flat-teal-portfolio.png",
     imageAlt: "Clipper Studio source upload and clip review dashboard on desktop and mobile",
     tags: ["AI", "Video processing", "Captions", "Media workflow"],
     link: null,
