@@ -195,6 +195,16 @@ img { display: block; max-width: 100%; }
 .section-deck { max-width: 265px; margin: 0 0 .3rem; font-size: .88rem; }
 
 .work-stage { position: relative; display: flex; height: 74svh; min-height: 540px; align-items: center; }
+.project-navigation { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.25rem; }
+.project-navigation button { display: inline-flex; align-items: center; gap: .4rem; padding: .5rem .8rem; border: 1px solid var(--line); border-radius: 99px; background: transparent; color: var(--ink); cursor: pointer; font-size: .75rem; }
+.project-navigation button span { color: var(--accent); font-size: .65rem; }
+.project-navigation button:hover, .project-navigation button:focus-visible { border-color: var(--accent); }
+.project-card { scroll-margin-top: 90px; }
+@media (min-width: 761px) and (prefers-reduced-motion: reduce) {
+  .work-stage { height: auto !important; min-height: 0; }
+  .project-grid { display: grid !important; width: 100% !important; gap: 2rem; transform: none !important; }
+  .project-card { width: 100%; }
+}
 .project-grid { position: relative; display: flex; width: max-content; gap: clamp(1.4rem, 3vw, 3rem); will-change: transform; }
 .project-card { flex: 0 0 min(72vw, 980px); min-width: 0; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(250px, .72fr); align-items: center; gap: clamp(1.3rem, 3vw, 3rem); }
 .project-card--featured { grid-column: auto; }

@@ -278,6 +278,7 @@ function Work() {
         x: () => -travel(),
         ease: "none",
         scrollTrigger: {
+          id: "selected-work",
           trigger: stage,
           pin: stage,
           // The parent section receives a scroll-linked filter. Reparenting
@@ -294,11 +295,28 @@ function Work() {
     });
     return () => media.revert();
   }, []);
+  const navigateToProject = (index) => {
+    const track = trackRef.current;
+    const card = track?.children[index];
+    if (!card) return;
+    const trigger = ScrollTrigger.getById("selected-work");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (trigger && stageRef.current) {
+      const travel = Math.max(1, track.scrollWidth - stageRef.current.clientWidth);
+      const progress = Math.min(1, Math.max(0, card.offsetLeft / travel));
+      window.scrollTo({ top: trigger.start + progress * (trigger.end - trigger.start), behavior: reducedMotion ? "instant" : "smooth" });
+    } else {
+      card.scrollIntoView({ behavior: reducedMotion ? "instant" : "smooth", block: "start" });
+    }
+  };
   return (
     <section className="work section-wrap section-space" id="work" aria-labelledby="work-title">
       <SectionHeading index="01" eyebrow="Selected work" title="Selected" emphasis="work" id="work-title">
         Products and systems across health, AI, data, and logistics.
       </SectionHeading>
+      <nav className="project-navigation" aria-label="Jump to a selected project">
+        {projects.map((project, index) => <button type="button" key={project.number} onClick={() => navigateToProject(index)}><span>{project.number}</span> {project.title}</button>)}
+      </nav>
       <div className="work-stage" ref={stageRef}>
         <div className="project-grid" ref={trackRef}>
         {projects.map((project, index) => (
