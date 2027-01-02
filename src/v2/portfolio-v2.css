@@ -283,6 +283,7 @@ img { display: block; max-width: 100%; }
 .experience-detail { grid-column: 2; padding: .1rem .5rem 1rem; animation: detail-in .35s var(--ease) both; }
 .experience-detail[hidden] { display: none; }
 .experience-detail > p { max-width: 650px; margin: .1rem 0 1rem; color: color-mix(in srgb, var(--panel-text) 76%, transparent); font-size: .83rem; }
+.experience-detail > ul { display: grid; gap: .65rem; max-width: 760px; margin: .1rem 0 1rem; padding-left: 1.2rem; color: color-mix(in srgb, var(--panel-text) 76%, transparent); font-size: .83rem; line-height: 1.65; }
 .experience .tag-list span { border-color: color-mix(in srgb, var(--panel-text) 18%, transparent); color: color-mix(in srgb, var(--panel-text) 68%, transparent); }
 .experience-toggle { border-color: color-mix(in srgb, var(--panel-text) 20%, transparent); }
 @keyframes detail-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }

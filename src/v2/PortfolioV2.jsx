@@ -424,10 +424,10 @@ function Experience() {
           <article className={`experience-row ${openIndex === index ? "is-open" : ""}`} key={`${item.company}-${item.period}`}>
             <span className="experience-count">0{index + 1}</span>
             <button className="experience-trigger" type="button" aria-expanded={openIndex === index} aria-controls={`experience-detail-${index}`} onClick={() => setOpenIndex((current) => current === index ? -1 : index)}>
-              <div className="experience-main"><p className="experience-period">{item.period} <span>·</span> {item.location}</p><h3>{item.role}</h3><p className="experience-company">{item.company}</p></div>
+              <div className="experience-main">{(item.period || item.location) && <p className="experience-period">{[item.period, item.location].filter(Boolean).join(" · ")}</p>}<h3>{item.role}</h3><p className="experience-company">{item.company}</p></div>
               <span className="experience-toggle" aria-hidden="true">{openIndex === index ? "−" : "+"}</span>
             </button>
-            <div className="experience-detail" id={`experience-detail-${index}`} hidden={openIndex !== index}><p>{item.description}</p><div className="tag-list">{item.technologies.map((tech) => <span key={tech}>{tech}</span>)}</div></div>
+            <div className="experience-detail" id={`experience-detail-${index}`} hidden={openIndex !== index}><ul>{item.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}</ul><div className="tag-list">{item.technologies.map((tech) => <span key={tech}>{tech}</span>)}</div></div>
           </article>
         ))}
       </div>
